@@ -1,0 +1,9 @@
+{
+  "appId": "com.gerugo.supermates",
+  "appName": "SuperMates",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#38BDF8",
+    "allowMixedContent": false
+  }
+}
