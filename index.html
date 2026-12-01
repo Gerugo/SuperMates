@@ -242,6 +242,14 @@
         body.mode-game-active #app-footer {
             display: none;
         }
+        body.mode-game-active #app-main {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
         body.mode-game-active #view-game {
             height: 100%;
             min-height: 0;
@@ -252,15 +260,20 @@
             flex: 1 1 auto;
             min-height: 0;
         }
+        body.mode-game-active #game-problem-col,
+        body.mode-game-active #game-controls-col {
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
 
         @media (min-width: 820px) and (min-height: 540px) {
             body.mode-game-active #app-main {
-                height: calc(100dvh - 76px - var(--safe-top) - var(--safe-bottom));
-                padding-top: 0.5rem;
-                padding-bottom: 0.75rem;
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
+                padding-top: 0.35rem;
+                padding-bottom: 0.5rem;
+            }
+            body.mode-game-active #view-game {
+                gap: 0.5rem;
             }
         }
 
@@ -269,11 +282,7 @@
                 display: none !important;
             }
             body.mode-game-active #app-main {
-                height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
                 padding: 0.45rem 0.5rem;
-                display: flex;
-                flex-direction: column;
-                overflow: hidden;
             }
             body.mode-game-active #view-game {
                 gap: 0.45rem;
@@ -284,17 +293,12 @@
             }
             body.mode-game-active #game-problem-col {
                 flex: 1 1 auto;
-                min-height: 0;
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
                 padding: 0.65rem 0.75rem;
                 gap: 0.5rem;
             }
             body.mode-game-active #game-controls-col {
                 flex: 0 0 auto;
                 max-height: 58dvh;
-                overflow-y: auto;
-                -webkit-overflow-scrolling: touch;
                 padding: 0.65rem 0.75rem;
                 gap: 0.5rem;
             }
@@ -341,10 +345,13 @@
             animation: managePulse 0.45s ease-in-out infinite;
         }
 
-        /* Espacio inferior extra en portrait/móvil para el Dock Flotante Nativo */
+        /* Espacio inferior extra para el Dock Flotante Nativo (<820px) y margen cómodo en tablet */
+        body:not(.mode-game-active):not(.mode-profiles-active) {
+            padding-bottom: calc(16px + var(--safe-bottom));
+        }
         @media (max-width: 819px) {
             body:not(.mode-game-active):not(.mode-profiles-active) {
-                padding-bottom: calc(92px + var(--safe-bottom));
+                padding-bottom: calc(96px + var(--safe-bottom));
             }
         }
 
@@ -567,12 +574,12 @@
     <!-- =====================================================================
          CONTENEDOR PRINCIPAL DE VISTAS
     ===================================================================== -->
-    <main id="app-main" class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-5 py-2.5 sm:py-4">
+    <main id="app-main" class="flex-grow max-w-7xl w-full mx-auto px-2.5 sm:px-5 py-2 sm:py-3">
 
         <!-- *****************************************************************
              VISTA 0: PANTALLA "¿QUIÉN JUEGA HOY?" (ESTILO NETFLIX KIDS)
         ***************************************************************** -->
-        <section id="view-profiles" class="max-w-5xl mx-auto py-2 sm:py-5 space-y-5 sm:space-y-6 anim-pop">
+        <section id="view-profiles" class="max-w-5xl mx-auto py-1 sm:py-3 space-y-3.5 sm:space-y-4 anim-pop">
             <!-- Barra superior de la pantalla de perfiles -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 bg-white/92 backdrop-blur-md border-3 border-white rounded-3xl px-4 py-2 shadow-lg">
@@ -666,49 +673,49 @@
         <!-- *****************************************************************
              VISTA 1: MAPA DE AVENTURA INTERACTIVO (HOME)
         ***************************************************************** -->
-        <section id="view-map" class="hidden space-y-3.5 sm:space-y-4 anim-pop">
+        <section id="view-map" class="hidden space-y-2.5 sm:space-y-3 anim-pop">
             <!-- Cinta táctil de cursos LOMLOE con scroll-snap -->
-            <div class="game-panel p-2.5 sm:p-3 flex items-center gap-2">
-                <button onclick="scrollGradeRibbon(-220)" aria-label="Cursos anteriores" class="hidden sm:flex btn-juicy min-w-[44px] min-h-[48px] bg-slate-100 border-slate-300 text-slate-700 items-center justify-center text-lg shrink-0">◀</button>
-                <div id="grade-medals" class="grade-ribbon no-scrollbar flex items-center gap-2 overflow-x-auto py-1 px-1 flex-grow">
+            <div class="game-panel p-2 sm:p-2.5 flex items-center gap-2">
+                <button onclick="scrollGradeRibbon(-220)" aria-label="Cursos anteriores" class="hidden sm:flex btn-juicy min-w-[42px] min-h-[44px] bg-slate-100 border-slate-300 text-slate-700 items-center justify-center text-lg shrink-0">◀</button>
+                <div id="grade-medals" class="grade-ribbon no-scrollbar flex items-center gap-2 overflow-x-auto py-0.5 px-1 flex-grow">
                     <!-- Botones de cursos renderizados dinámicamente -->
                 </div>
-                <button onclick="scrollGradeRibbon(220)" aria-label="Siguientes cursos" class="hidden sm:flex btn-juicy min-w-[44px] min-h-[48px] bg-slate-100 border-slate-300 text-slate-700 items-center justify-center text-lg shrink-0">▶</button>
+                <button onclick="scrollGradeRibbon(220)" aria-label="Siguientes cursos" class="hidden sm:flex btn-juicy min-w-[42px] min-h-[44px] bg-slate-100 border-slate-300 text-slate-700 items-center justify-center text-lg shrink-0">▶</button>
             </div>
 
             <!-- Cabecera del Mundo del Curso Seleccionado -->
-            <div class="game-panel p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-                    <div id="map-header-monster" class="w-16 h-16 sm:w-20 sm:h-20 anim-idle shrink-0 cursor-pointer" onclick="switchView('studio')" title="Ir al Taller de mi Monstruo"></div>
+            <div class="game-panel p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div id="map-header-monster" class="w-14 h-14 sm:w-16 sm:h-16 anim-idle shrink-0 cursor-pointer" onclick="switchView('studio')" title="Ir al Taller de mi Monstruo"></div>
                     <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                             <span id="world-badge-label" class="bg-sky-100 text-sky-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-full border border-sky-200">🌍 Bosque Mágico</span>
                             <span id="map-grade-tag" class="bg-amber-100 text-amber-900 font-display font-bold text-xs px-2.5 py-0.5 rounded-full border border-amber-200">1º de Primaria</span>
                         </div>
-                        <h1 id="map-world-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-800 leading-tight">Bosque Mágico</h1>
+                        <h1 id="map-world-title" class="font-display font-bold text-xl sm:text-2xl text-slate-800 leading-tight">Bosque Mágico</h1>
                         <p id="map-world-desc" class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">Sumas y restas hasta 20, decenas y unidades, monedas de euro (€) y reloj.</p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end shrink-0">
-                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3.5 py-2 text-center">
+                    <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-1.5 text-center">
                         <span class="block text-[10px] font-extrabold uppercase text-amber-700">Estrellas del Mundo</span>
-                        <span id="map-stars-progress" class="font-display font-bold text-lg text-amber-950">0 / 15 ⭐</span>
+                        <span id="map-stars-progress" class="font-display font-bold text-base sm:text-lg text-amber-950">0 / 15 ⭐</span>
                     </div>
-                    <button onclick="openWorksheetsForCurrentGrade()" class="btn-juicy min-h-[52px] bg-emerald-500 border-emerald-700 text-white px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+                    <button onclick="openWorksheetsForCurrentGrade()" class="btn-juicy min-h-[48px] bg-emerald-500 border-emerald-700 text-white px-3.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
                         <span>🖨️</span><span>Fichas del curso</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Tablero del Mapa de Aventura (Camino serpenteante + 5 Islas/Misiones) -->
+            <!-- Tablero del Mapa de Aventura (Adaptable a 5 o más misiones sin cortes) -->
             <div id="adventure-map-board" class="relative rounded-3xl overflow-hidden border-4 border-white shadow-inner bg-gradient-to-br from-green-100 via-emerald-50 to-sky-100">
                 <!-- Vista Tablet y Escritorio (>= 640px) -->
-                <div class="hidden sm:block relative w-full h-[380px] tab:h-[420px]">
-                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 420" preserveAspectRatio="none">
-                        <path d="M 110 265 C 210 265, 205 130, 305 130 C 405 130, 400 280, 500 280 C 600 280, 595 130, 695 130 C 795 130, 790 260, 890 260"
+                <div id="map-tablet-stage" class="hidden sm:block relative w-full h-[300px] tab:h-[clamp(270px,46dvh,380px)]">
+                    <svg id="map-tablet-path-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 420" preserveAspectRatio="none">
+                        <path d="M 110 250 C 210 250, 205 125, 305 125 C 405 125, 400 265, 500 265 C 600 265, 595 125, 695 125 C 795 125, 790 245, 890 245"
                             fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" opacity="0.88"/>
-                        <path d="M 110 265 C 210 265, 205 130, 305 130 C 405 130, 400 280, 500 280 C 600 280, 595 130, 695 130 C 795 130, 790 260, 890 260"
+                        <path d="M 110 250 C 210 250, 205 125, 305 125 C 405 125, 400 265, 500 265 C 600 265, 595 125, 695 125 C 795 125, 790 245, 890 245"
                             fill="none" stroke="#F59E0B" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 16" opacity="0.8"/>
                     </svg>
                     <div id="map-nodes-tablet" class="absolute inset-0"></div>
@@ -1974,6 +1981,10 @@
                 count: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><circle cx="13" cy="14" r="5" fill="#FFF"/><circle cx="27" cy="14" r="5" fill="#FEF08A"/><circle cx="20" cy="27" r="5" fill="#FFF"/></svg>',
                 shapes: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><polygon points="14,8 24,25 4,25" fill="#FEF08A"/><rect x="20" y="16" width="15" height="15" rx="3" fill="#FFF"/></svg>',
                 plus: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><path d="M20 9V31M9 20H31" stroke="#FFF" stroke-width="6" stroke-linecap="round"/></svg>',
+                minus: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><path d="M9 20H31" stroke="#FFF" stroke-width="6" stroke-linecap="round"/></svg>',
+                dice: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><rect x="7" y="7" width="26" height="26" rx="6" fill="#FFF"/><circle cx="14" cy="14" r="2.7" fill="#EC4899"/><circle cx="26" cy="14" r="2.7" fill="#EC4899"/><circle cx="20" cy="20" r="2.7" fill="#EC4899"/><circle cx="14" cy="26" r="2.7" fill="#EC4899"/><circle cx="26" cy="26" r="2.7" fill="#EC4899"/></svg>',
+                pattern: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><circle cx="12" cy="14" r="5" fill="#FEF08A"/><rect x="22" y="9" width="10" height="10" rx="2.5" fill="#FFF"/><rect x="7" y="21" width="10" height="10" rx="2.5" fill="#FFF"/><circle cx="27" cy="26" r="5" fill="#FEF08A"/></svg>',
+                compass: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><path d="M20 7L26 16H14L20 7Z" fill="#FEF08A"/><path d="M20 33L14 24H26L20 33Z" fill="#FFF"/><circle cx="20" cy="20" r="3" fill="#FFF"/></svg>',
                 mult: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><path d="M11 11L29 29M29 11L11 29" stroke="#FFF" stroke-width="6" stroke-linecap="round"/></svg>',
                 div: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40" fill="none"><path d="M9 20H31" stroke="#FFF" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="11" r="3.8" fill="#FEF08A"/><circle cx="20" cy="29" r="3.8" fill="#FEF08A"/></svg>',
                 euro: '<svg class="w-9 h-9 text-white drop-shadow-sm" viewBox="0 0 40 40"><text x="20" y="30" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="28" fill="#FFF">€</text></svg>',
@@ -1988,22 +1999,40 @@
         }
 
         /* -------------------------------------------------------------------
-           5. CURRÍCULO ESPAÑOL LOMLOE COMPLETO (8 CURSOS × 5 LECCIONES)
+           5. CURRÍCULO ESPAÑOL LOMLOE COMPLETO (9 CURSOS: INFANTIL 4-5, PRIMARIA Y 1º ESO)
         ------------------------------------------------------------------- */
         const CURRICULUM = [
             {
+                id: 'infantil4', short: 'Infantil 4', full: 'Infantil (4 años)',
+                worldName: 'Jardín de Colores',
+                worldDesc: 'Primeros números (1 al 6), colores y formas, más y menos, buscar al intruso y dados.',
+                medalColor: 'bg-rose-500 border-rose-700',
+                theme: { skyTop:'#60A5FA', skyMid:'#BAE6FD', skyBot:'#FEF9C3', hBack:'#A7F3D0', hMid:'#6EE7B7', hFront:'#34D399', night: false, landscape: 'hills' },
+                mapBg: 'from-rose-100 via-amber-50 to-emerald-100',
+                topics: [
+                    { id: 'inf4_contar', title: 'Contar (1 al 5)', icon: 'count', color: 'from-rose-400 to-pink-500 border-pink-700' },
+                    { id: 'inf4_colores', title: 'Colores y Formas', icon: 'shapes', color: 'from-violet-400 to-purple-500 border-purple-700' },
+                    { id: 'inf4_masmenos', title: 'Más y Grande', icon: 'stats', color: 'from-amber-400 to-orange-500 border-orange-700' },
+                    { id: 'inf4_intruso', title: 'Busca al Intruso', icon: 'pattern', color: 'from-teal-400 to-emerald-500 border-emerald-700' },
+                    { id: 'inf4_dado', title: 'Dado y Puntitos', icon: 'dice', color: 'from-sky-400 to-blue-500 border-blue-700' }
+                ]
+            },
+            {
                 id: 'infantil', short: 'Infantil 5', full: 'Infantil (5 años)',
                 worldName: 'Pradera Soleada',
-                worldDesc: 'Conteo ilustrado, formas mágicas, sumas hasta 10, secuencias y tamaños.',
+                worldDesc: 'Conteo hasta 12, formas del mundo, sumas, restas con globos, patrones, secuencias y lógica.',
                 medalColor: 'bg-pink-500 border-pink-700',
                 theme: { skyTop:'#38BDF8', skyMid:'#93C5FD', skyBot:'#FDF2F8', hBack:'#86EFAC', hMid:'#4ADE80', hFront:'#22C55E', night: false, landscape: 'hills' },
                 mapBg: 'from-emerald-100 via-lime-50 to-sky-100',
                 topics: [
                     { id: 'inf_conteo', title: 'Conteo Ilustrado', icon: 'count', color: 'from-pink-400 to-rose-500 border-rose-700' },
-                    { id: 'inf_formas', title: 'Formas Mágicas', icon: 'shapes', color: 'from-purple-400 to-indigo-500 border-indigo-700' },
+                    { id: 'inf_formas', title: 'Formas del Mundo', icon: 'shapes', color: 'from-purple-400 to-indigo-500 border-indigo-700' },
                     { id: 'inf_sumas', title: 'Sumas hasta 10', icon: 'plus', color: 'from-emerald-400 to-green-500 border-green-700' },
+                    { id: 'inf_restas', title: 'Restas con Globos', icon: 'minus', color: 'from-rose-400 to-red-500 border-red-700' },
+                    { id: 'inf_patrones', title: 'Patrones Mágicos', icon: 'pattern', color: 'from-fuchsia-400 to-purple-500 border-purple-700' },
                     { id: 'inf_series', title: 'Secuencias', icon: 'count', color: 'from-sky-400 to-blue-500 border-blue-700' },
-                    { id: 'inf_tamanos', title: 'Tamaños y Mayor', icon: 'stats', color: 'from-orange-400 to-amber-500 border-amber-700' }
+                    { id: 'inf_tamanos', title: 'Tamaños y Mayor', icon: 'stats', color: 'from-orange-400 to-amber-500 border-amber-700' },
+                    { id: 'inf_posiciones', title: 'Posición y Lógica', icon: 'compass', color: 'from-cyan-400 to-teal-500 border-teal-700' }
                 ]
             },
             {
@@ -2200,14 +2229,83 @@
             return `<svg class="w-56 h-16" viewBox="0 0 240 62">${cells}</svg>`;
         }
 
-        function svgCountItems(count, type = 'apple') {
+        function svgCountItems(count, type = 'apple', compact = false) {
+            const sz = compact ? 'w-6 h-6 sm:w-7 sm:h-7' : 'w-8 h-8 sm:w-9 sm:h-9';
             const items = {
-                apple: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#EF4444" stroke="#991B1B" stroke-width="2"/><path d="M20 10 Q23 4 28 6" stroke="#15803D" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="9" rx="4" ry="2.2" fill="#22C55E"/></svg>`,
-                star: `<svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 40 40"><path d="M20 3 L25 14 L37 15.5 L28 24 L30.5 36 L20 30 L9.5 36 L12 24 L3 15.5 L15 14 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/></svg>`,
-                fish: `<svg class="w-9 h-8 sm:w-10 sm:h-9" viewBox="0 0 46 36"><polygon points="6,18 16,10 16,26" fill="#0284C7"/><ellipse cx="27" cy="18" rx="14" ry="10" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><circle cx="33" cy="16" r="2.2" fill="#0F172A"/></svg>`,
-                rocket: `<svg class="w-8 h-9 sm:w-9 sm:h-10" viewBox="0 0 40 44"><path d="M20 4 C27 12 29 22 27 32 L13 32 C11 22 13 12 20 4 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2"/><path d="M20 4 C24 9 26 13 26 15 L14 15 C14 13 16 9 20 4 Z" fill="#EF4444"/><circle cx="20" cy="22" r="4" fill="#38BDF8"/><polygon points="16,32 24,32 20,41" fill="#F59E0B"/></svg>`
+                apple: `<svg class="${sz}" viewBox="0 0 40 40"><circle cx="20" cy="23" r="13" fill="#EF4444" stroke="#991B1B" stroke-width="2"/><path d="M20 10 Q23 4 28 6" stroke="#15803D" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="25" cy="9" rx="4" ry="2.2" fill="#22C55E"/></svg>`,
+                star: `<svg class="${sz}" viewBox="0 0 40 40"><path d="M20 3 L25 14 L37 15.5 L28 24 L30.5 36 L20 30 L9.5 36 L12 24 L3 15.5 L15 14 Z" fill="#FBBF24" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/></svg>`,
+                fish: `<svg class="${sz}" viewBox="0 0 46 36"><polygon points="6,18 16,10 16,26" fill="#0284C7"/><ellipse cx="27" cy="18" rx="14" ry="10" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/><circle cx="33" cy="16" r="2.2" fill="#0F172A"/></svg>`,
+                rocket: `<svg class="${sz}" viewBox="0 0 40 44"><path d="M20 4 C27 12 29 22 27 32 L13 32 C11 22 13 12 20 4 Z" fill="#F8FAFC" stroke="#334155" stroke-width="2"/><path d="M20 4 C24 9 26 13 26 15 L14 15 C14 13 16 9 20 4 Z" fill="#EF4444"/><circle cx="20" cy="22" r="4" fill="#38BDF8"/><polygon points="16,32 24,32 20,41" fill="#F59E0B"/></svg>`,
+                ladybug: `<svg class="${sz}" viewBox="0 0 40 40"><circle cx="20" cy="23" r="12" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/><circle cx="20" cy="10" r="5" fill="#1E293B"/><line x1="20" y1="12" x2="20" y2="35" stroke="#1E293B" stroke-width="2"/><circle cx="15" cy="20" r="2.2" fill="#1E293B"/><circle cx="25" cy="20" r="2.2" fill="#1E293B"/><circle cx="15" cy="27" r="2" fill="#1E293B"/><circle cx="25" cy="27" r="2" fill="#1E293B"/></svg>`,
+                balloon: `<svg class="${sz}" viewBox="0 0 40 44"><ellipse cx="20" cy="18" rx="12" ry="14" fill="#EC4899" stroke="#9D174D" stroke-width="2"/><ellipse cx="15" cy="13" rx="3" ry="5" fill="#FCE7F3" opacity="0.7"/><polygon points="17,32 23,32 20,36" fill="#EC4899"/><path d="M20 36 Q18 40 21 43" stroke="#64748B" stroke-width="2" fill="none"/></svg>`
             };
             return `<div class="flex flex-wrap justify-center gap-1.5 max-w-xs">${Array(count).fill(items[type] || items.apple).join('')}</div>`;
+        }
+
+        function svgDice(n, sizeClass = 'w-24 h-24 sm:w-28 sm:h-28') {
+            const pips = {
+                1: [[50, 50]],
+                2: [[30, 30], [70, 70]],
+                3: [[30, 30], [50, 50], [70, 70]],
+                4: [[30, 30], [70, 30], [30, 70], [70, 70]],
+                5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]],
+                6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]]
+            };
+            const dots = (pips[n] || pips[1]).map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="8.5" fill="#1E293B"/>`).join('');
+            return `
+                <svg class="${sizeClass} drop-shadow-md" viewBox="0 0 100 100">
+                    <rect x="6" y="6" width="88" height="88" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="5"/>
+                    ${dots}
+                </svg>`;
+        }
+
+        function svgColorShape(shape, fill, stroke, sizeClass = 'w-12 h-12 sm:w-14 sm:h-14') {
+            const shapes = {
+                circle: `<circle cx="50" cy="50" r="38" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`,
+                square: `<rect x="14" y="14" width="72" height="72" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`,
+                triangle: `<polygon points="50,12 88,84 12,84" fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"/>`,
+                star: `<path d="M50 8 L61 35 L90 38 L68 57 L75 86 L50 71 L25 86 L32 57 L10 38 L39 35 Z" fill="${fill}" stroke="${stroke}" stroke-width="4.5" stroke-linejoin="round"/>`,
+                heart: `<path d="M50 84 C20 64 10 44 16 28 C21 15 38 15 50 28 C62 15 79 15 84 28 C90 44 80 64 50 84 Z" fill="${fill}" stroke="${stroke}" stroke-width="4.5" stroke-linejoin="round"/>`
+            };
+            return `<svg class="${sizeClass} drop-shadow-xs shrink-0" viewBox="0 0 100 100">${shapes[shape] || shapes.circle}</svg>`;
+        }
+
+        function svgBalloonsSub(total, popped) {
+            const colors = ['#F43F5E', '#38BDF8', '#FBBF24', '#34D399', '#A855F7', '#FB923C'];
+            let out = '<div class="flex flex-wrap justify-center gap-2 max-w-xs">';
+            for (let i = 0; i < total; i++) {
+                const isPop = i >= (total - popped);
+                const c = colors[i % colors.length];
+                out += `
+                    <svg class="w-9 h-11 sm:w-10 sm:h-12 ${isPop ? 'opacity-35' : ''}" viewBox="0 0 40 48">
+                        <ellipse cx="20" cy="18" rx="12" ry="14" fill="${isPop ? '#CBD5E1' : c}" stroke="${isPop ? '#64748B' : '#1E293B'}" stroke-width="2" ${isPop ? 'stroke-dasharray="4 3"' : ''}/>
+                        <path d="M20 32 Q18 40 21 46" stroke="#64748B" stroke-width="2" fill="none"/>
+                        ${isPop ? '<path d="M10 9 L30 27 M30 9 L10 27" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>' : '<ellipse cx="15" cy="13" rx="3" ry="5" fill="#FFF" opacity="0.55"/>'}
+                    </svg>`;
+            }
+            return out + '</div>';
+        }
+
+        function svgPositionScene(kind) {
+            if (kind === 'arriba' || kind === 'abajo') {
+                const starY = kind === 'arriba' ? 20 : 94;
+                return `
+                    <svg class="w-44 h-28 drop-shadow-xs" viewBox="0 0 180 116">
+                        <rect x="6" y="6" width="168" height="104" rx="16" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="3"/>
+                        <path d="M55,66 H125 C138,66 144,58 142,49 C140,40 132,36 122,38 C117,28 104,24 93,28 C85,22 70,25 65,36 C53,35 43,43 43,54 C43,62 48,66 55,66 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+                        <path d="M90 ${starY - 12} L94 ${starY - 4} L103 ${starY - 3} L96 ${starY + 3} L98 ${starY + 12} L90 ${starY + 7} L82 ${starY + 12} L84 ${starY + 3} L77 ${starY - 3} L86 ${starY - 4} Z" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                    </svg>`;
+            }
+            const ballX = kind === 'dentro' ? 90 : 146;
+            const ballY = kind === 'dentro' ? 68 : 80;
+            return `
+                <svg class="w-44 h-28 drop-shadow-xs" viewBox="0 0 180 116">
+                    <rect x="6" y="6" width="168" height="104" rx="16" fill="#FEF3C7" stroke="#FCD34D" stroke-width="3"/>
+                    <rect x="44" y="42" width="76" height="54" rx="8" fill="#FDBA74" stroke="#9A3412" stroke-width="3.5"/>
+                    <rect x="52" y="50" width="60" height="38" rx="4" fill="#FFF7ED"/>
+                    <circle cx="${ballX}" cy="${ballY}" r="14" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5"/>
+                    <circle cx="${ballX - 4}" cy="${ballY - 4}" r="3.5" fill="#FECACA"/>
+                </svg>`;
         }
 
         function svgGeometry(kind, aLabel, bLabel, cLabel = '') {
@@ -2296,6 +2394,148 @@
             const usePad = allowKeypad && Math.random() < 0.38;
 
             switch (topicId) {
+                // === INFANTIL (4 AÑOS) ===
+                case 'inf4_contar': {
+                    const n = rInt(1, 5);
+                    const kinds = [
+                        { k: 'ladybug', w: 'mariquitas' },
+                        { k: 'apple', w: 'manzanas' },
+                        { k: 'star', w: 'estrellas' },
+                        { k: 'balloon', w: 'globos' }
+                    ];
+                    const chosen = kinds[rInt(0, kinds.length - 1)];
+                    const opts = shuffle([1, 2, 3, 4, 5].filter(x => x !== n)).slice(0, 3);
+                    opts.push(n);
+                    const shuffled = shuffle(opts);
+                    return {
+                        text: `¿Cuántas ${chosen.w} ves aquí?`,
+                        visual: svgCountItems(n, chosen.k),
+                        inputType: 'choice',
+                        options: shuffled.map(String),
+                        optionVisuals: shuffled.map(v => svgDice(v, 'w-10 h-10 sm:w-12 sm:h-12')),
+                        correct: String(n),
+                        explanation: `Cuenta tocando cada dibujo con el dedo: 1${n > 1 ? `... hasta ${n}` : ''}. ¡Hay ${n}!`
+                    };
+                }
+                case 'inf4_colores': {
+                    const palette = [
+                        { shape: 'circle', label: 'Círculo rojo', fill: '#EF4444', stroke: '#991B1B' },
+                        { shape: 'square', label: 'Cuadrado azul', fill: '#38BDF8', stroke: '#0369A1' },
+                        { shape: 'triangle', label: 'Triángulo verde', fill: '#34D399', stroke: '#047857' },
+                        { shape: 'star', label: 'Estrella amarilla', fill: '#FBBF24', stroke: '#B45309' },
+                        { shape: 'heart', label: 'Corazón rosa', fill: '#F472B6', stroke: '#BE185D' }
+                    ];
+                    const picked = shuffle(palette).slice(0, 4);
+                    const target = picked[0];
+                    const opts = shuffle(picked);
+                    return {
+                        text: `Busca y toca: ${target.label}`,
+                        visual: svgColorShape(target.shape, target.fill, target.stroke, 'w-20 h-20 sm:w-24 sm:h-24'),
+                        inputType: 'choice',
+                        options: opts.map(o => o.label),
+                        optionVisuals: opts.map(o => svgColorShape(o.shape, o.fill, o.stroke, 'w-10 h-10 sm:w-12 sm:h-12')),
+                        correct: target.label,
+                        explanation: `¡Muy bien! Este es el ${target.label.toLowerCase()}.`
+                    };
+                }
+                case 'inf4_masmenos': {
+                    if (Math.random() > 0.45) {
+                        const kinds = ['apple', 'star', 'fish', 'balloon'];
+                        const k = kinds[rInt(0, kinds.length - 1)];
+                        const askMore = Math.random() > 0.4;
+                        const finalNums = shuffle([1, 2, 3, 4, 5, 6]).slice(0, 4);
+                        const ans = askMore ? Math.max(...finalNums) : Math.min(...finalNums);
+                        return {
+                            text: askMore ? '¿En qué tarjeta hay MÁS dibujos?' : '¿En qué tarjeta hay MENOS dibujos?',
+                            visual: svgMagicBoard(askMore ? 'El grupo más lleno' : 'El grupo con poquito', 'Compara cantidades'),
+                            inputType: 'choice',
+                            options: finalNums.map(x => `${x}`),
+                            optionVisuals: finalNums.map(x => svgCountItems(x, k, true)),
+                            correct: String(ans),
+                            explanation: `El grupo con ${askMore ? 'más' : 'menos'} dibujos tiene ${ans}.`
+                        };
+                    } else {
+                        const shapes = [
+                            { n: 'Estrella grande', s: 'star', f: '#FBBF24', st: '#B45309' },
+                            { n: 'Círculo grande', s: 'circle', f: '#38BDF8', st: '#0369A1' },
+                            { n: 'Corazón grande', s: 'heart', f: '#F472B6', st: '#BE185D' }
+                        ];
+                        const chosen = shapes[rInt(0, shapes.length - 1)];
+                        const sizes = shuffle([
+                            { label: 'Muy grande', cls: 'w-14 h-14 sm:w-16 sm:h-16', rank: 4 },
+                            { label: 'Mediano', cls: 'w-10 h-10 sm:w-11 sm:h-11', rank: 3 },
+                            { label: 'Pequeño', cls: 'w-7 h-7 sm:w-8 sm:h-8', rank: 2 },
+                            { label: 'Chiquitito', cls: 'w-5 h-5 sm:w-6 sm:h-6', rank: 1 }
+                        ]);
+                        const askBig = Math.random() > 0.4;
+                        const target = sizes.find(x => x.rank === (askBig ? 4 : 1));
+                        return {
+                            text: askBig ? '¿Cuál es el dibujo MÁS GRANDE?' : '¿Cuál es el dibujo MÁS PEQUEÑO?',
+                            visual: svgColorShape(chosen.s, chosen.f, chosen.st, 'w-20 h-20 sm:w-24 sm:h-24'),
+                            inputType: 'choice',
+                            options: sizes.map(x => x.label),
+                            optionVisuals: sizes.map(x => svgColorShape(chosen.s, chosen.f, chosen.st, x.cls)),
+                            correct: target.label,
+                            explanation: `Mira su tamaño: la respuesta correcta es "${target.label}".`
+                        };
+                    }
+                }
+                case 'inf4_intruso': {
+                    const groups = [
+                        {
+                            same: { label: 'Manzana', svg: svgCountItems(1, 'apple') },
+                            diff: { label: 'Cohete', svg: svgCountItems(1, 'rocket') },
+                            tip: 'Hay 3 manzanas iguales y 1 cohete diferente.'
+                        },
+                        {
+                            same: { label: 'Círculo azul', svg: svgColorShape('circle', '#38BDF8', '#0369A1', 'w-11 h-11') },
+                            diff: { label: 'Triángulo rojo', svg: svgColorShape('triangle', '#EF4444', '#991B1B', 'w-11 h-11') },
+                            tip: 'Tres son círculos azules y el triángulo rojo es diferente.'
+                        },
+                        {
+                            same: { label: 'Estrella amarilla', svg: svgColorShape('star', '#FBBF24', '#B45309', 'w-11 h-11') },
+                            diff: { label: 'Pez azul', svg: svgCountItems(1, 'fish') },
+                            tip: 'Tres son estrellas amarillas y el pez es el intruso.'
+                        },
+                        {
+                            same: { label: 'Mariquita', svg: svgCountItems(1, 'ladybug') },
+                            diff: { label: 'Globo rosa', svg: svgCountItems(1, 'balloon') },
+                            tip: 'Tres son mariquitas y el globo rosa es distinto.'
+                        }
+                    ];
+                    const g = groups[rInt(0, groups.length - 1)];
+                    const cards = shuffle([
+                        { text: g.same.label, isDiff: false, vis: g.same.svg },
+                        { text: g.same.label, isDiff: false, vis: g.same.svg },
+                        { text: g.same.label, isDiff: false, vis: g.same.svg },
+                        { text: g.diff.label, isDiff: true, vis: g.diff.svg }
+                    ]);
+                    return {
+                        text: '¡Hay 3 iguales y 1 diferente! Toca al INTRUSO:',
+                        visual: svgMagicBoard('👀 ¿Cuál es distinto?', 'Observa los 4 dibujos'),
+                        inputType: 'choice',
+                        options: cards.map(c => c.text),
+                        optionVisuals: cards.map(c => c.vis),
+                        correct: g.diff.label,
+                        explanation: g.tip
+                    };
+                }
+                case 'inf4_dado': {
+                    const n = rInt(1, 6);
+                    const opts = shuffle([1, 2, 3, 4, 5, 6].filter(x => x !== n)).slice(0, 3);
+                    opts.push(n);
+                    const finalOpts = shuffle(opts);
+                    return {
+                        text: 'Mira el dado. ¿Cuántos puntitos negros tiene?',
+                        visual: svgDice(n),
+                        inputType: 'choice',
+                        options: finalOpts.map(String),
+                        optionVisuals: finalOpts.map(x => svgCountItems(x, 'star', true)),
+                        correct: String(n),
+                        explanation: `Si cuentas todos los puntitos del dado hay ${n}.`
+                    };
+                }
+
                 // === INFANTIL (5 AÑOS) ===
                 case 'inf_conteo': {
                     const n = rInt(3, 12);
@@ -2303,9 +2543,11 @@
                         { k: 'apple', w: 'manzanas' },
                         { k: 'star', w: 'estrellas' },
                         { k: 'fish', w: 'peces' },
-                        { k: 'rocket', w: 'cohetes' }
+                        { k: 'rocket', w: 'cohetes' },
+                        { k: 'ladybug', w: 'mariquitas' },
+                        { k: 'balloon', w: 'globos' }
                     ];
-                    const chosen = kinds[rInt(0, 3)];
+                    const chosen = kinds[rInt(0, kinds.length - 1)];
                     const { correct, options } = buildNumOpts(n, 3);
                     return {
                         text: `¿Cuántos ${chosen.w} hay en la imagen?`,
@@ -2324,10 +2566,14 @@
                         { name: 'Rectángulo', svg: '<rect x="10" y="30" width="100" height="60" rx="6" fill="#A78BFA" stroke="#6D28D9" stroke-width="5"/>', tip: 'Tiene 2 lados largos y 2 cortos.' }
                     ];
                     const item = list[rInt(0, 3)];
+                    const opts = shuffle(list);
                     return {
                         text: '¿Cómo se llama esta figura geométrica?',
                         visual: `<svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120">${item.svg}</svg>`,
-                        inputType: 'choice', options: shuffle(list.map(x => x.name)), correct: item.name,
+                        inputType: 'choice',
+                        options: opts.map(x => x.name),
+                        optionVisuals: opts.map(x => `<svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 120 120">${x.svg}</svg>`),
+                        correct: item.name,
                         explanation: `Es un ${item.name.toLowerCase()}. ${item.tip}`
                     };
                 }
@@ -2342,6 +2588,43 @@
                         numericAnswer: String(ans), unit: '',
                         options, correct,
                         explanation: `Si juntamos los dos grupos contamos todos seguidos: ${a} + ${b} = ${ans}.`
+                    };
+                }
+                case 'inf_restas': {
+                    const total = rInt(4, 9);
+                    const popped = rInt(1, total - 1);
+                    const ans = total - popped;
+                    const { correct, options } = buildNumOpts(ans, 3);
+                    return {
+                        text: `Había ${total} globos y se han explotado ${popped}. ¿Cuántos globos quedan?`,
+                        visual: svgBalloonsSub(total, popped),
+                        inputType: usePad ? 'keypad' : 'choice',
+                        numericAnswer: String(ans), unit: '',
+                        options, correct,
+                        explanation: `Si a ${total} globos le quitamos ${popped} tachados, quedan ${ans} globos enteros (${total} − ${popped} = ${ans}).`
+                    };
+                }
+                case 'inf_patrones': {
+                    const tokens = [
+                        { label: 'Círculo rojo', svg: svgColorShape('circle', '#EF4444', '#991B1B', 'w-10 h-10 sm:w-11 sm:h-11') },
+                        { label: 'Estrella amarilla', svg: svgColorShape('star', '#FBBF24', '#B45309', 'w-10 h-10 sm:w-11 sm:h-11') },
+                        { label: 'Cuadrado azul', svg: svgColorShape('square', '#38BDF8', '#0369A1', 'w-10 h-10 sm:w-11 sm:h-11') },
+                        { label: 'Triángulo verde', svg: svgColorShape('triangle', '#34D399', '#047857', 'w-10 h-10 sm:w-11 sm:h-11') },
+                        { label: 'Corazón rosa', svg: svgColorShape('heart', '#F472B6', '#BE185D', 'w-10 h-10 sm:w-11 sm:h-11') }
+                    ];
+                    const picked = shuffle(tokens);
+                    const A = picked[0], B = picked[1];
+                    const row = [A, B, A, B, A];
+                    const ans = B;
+                    const opts = shuffle([A, B, picked[2], picked[3]]);
+                    return {
+                        text: 'Observa el orden de colores y formas. ¿Cuál toca ahora?',
+                        visual: `<div class="flex items-center justify-center gap-1.5 flex-wrap bg-slate-50 border-2 border-slate-200 rounded-2xl px-3 py-2">${row.map(t => t.svg).join('')}<div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-3 border-dashed border-indigo-400 bg-indigo-50 flex items-center justify-center font-display font-bold text-xl text-indigo-700">?</div></div>`,
+                        inputType: 'choice',
+                        options: opts.map(o => o.label),
+                        optionVisuals: opts.map(o => o.svg),
+                        correct: ans.label,
+                        explanation: `El patrón alterna ${A.label.toLowerCase()} y ${B.label.toLowerCase()}. Después de ${A.label.toLowerCase()} toca ${B.label.toLowerCase()}.`
                     };
                 }
                 case 'inf_series': {
@@ -2368,6 +2651,47 @@
                         visual: svgMagicBoard(nums.join('  •  '), askMax ? 'Busca el mayor' : 'Busca el menor'),
                         inputType: 'choice', options: shuffle(nums.map(String)), correct: String(ans),
                         explanation: `Al comparar los cuatro números, el ${askMax ? 'mayor' : 'menor'} es ${ans}.`
+                    };
+                }
+                case 'inf_posiciones': {
+                    const scenarios = [
+                        {
+                            kind: 'arriba',
+                            text: '¿Dónde está la estrella respecto a la nube?',
+                            ans: 'Arriba',
+                            opts: ['Arriba', 'Abajo', 'Dentro', 'Fuera'],
+                            tip: 'La estrella está arriba, por encima de la nube.'
+                        },
+                        {
+                            kind: 'abajo',
+                            text: '¿Dónde está la estrella respecto a la nube?',
+                            ans: 'Abajo',
+                            opts: ['Arriba', 'Abajo', 'Dentro', 'Fuera'],
+                            tip: 'La estrella está abajo, debajo de la nube.'
+                        },
+                        {
+                            kind: 'dentro',
+                            text: '¿Dónde está la pelota roja respecto a la caja?',
+                            ans: 'Dentro',
+                            opts: ['Dentro', 'Fuera', 'Arriba', 'Abajo'],
+                            tip: 'La pelota está metida dentro de la caja.'
+                        },
+                        {
+                            kind: 'fuera',
+                            text: '¿Dónde está la pelota roja respecto a la caja?',
+                            ans: 'Fuera',
+                            opts: ['Dentro', 'Fuera', 'Arriba', 'Abajo'],
+                            tip: 'La pelota está fuera de la caja, a un lado.'
+                        }
+                    ];
+                    const sc = scenarios[rInt(0, scenarios.length - 1)];
+                    return {
+                        text: sc.text,
+                        visual: svgPositionScene(sc.kind),
+                        inputType: 'choice',
+                        options: shuffle(sc.opts),
+                        correct: sc.ans,
+                        explanation: sc.tip
                     };
                 }
 
@@ -2974,7 +3298,7 @@
 
         function renderProfilesScreen() {
             // Fondo soleado y acogedor para la pantalla de selección de jugadores
-            applyWorldAtmosphere(CURRICULUM[1]);
+            applyWorldAtmosphere(CURRICULUM.find(g => g.id === 'primaria1') || CURRICULUM[0]);
             document.getElementById('profiles-brand-monster').innerHTML = renderMonsterSVG('bubu', 'happy', 'none');
 
             const profiles = ProfileStore.getAll();
@@ -3011,13 +3335,13 @@
 
             let html = profiles.map(p => {
                 const col = PROFILE_COLORS.find(c => c.id === p.color) || PROFILE_COLORS[0];
-                const grade = CURRICULUM.find(g => g.id === p.gradeId) || CURRICULUM[1];
+                const grade = CURRICULUM.find(g => g.id === p.gradeId) || CURRICULUM.find(g => g.id === 'primaria1') || CURRICULUM[0];
                 const doneCount = Object.values(p.completedTopics || {}).filter(v => v > 0).length;
 
                 return `
                     <div onclick="${isManage ? `openProfileModal('${p.id}')` : `selectProfileAndPlay('${p.id}')`}"
                         role="button" tabindex="0"
-                        class="profile-card-3d relative cursor-pointer rounded-3xl bg-gradient-to-b ${col.bg} border-4 ${col.frame} border-b-8 shadow-xl p-5 flex flex-col items-center text-center justify-between min-h-[248px] ${isManage ? 'manage-wiggle ring-4 ring-amber-300/80' : ''}">
+                        class="profile-card-3d relative cursor-pointer rounded-3xl bg-gradient-to-b ${col.bg} border-4 ${col.frame} border-b-8 shadow-xl p-4 sm:p-5 flex flex-col items-center text-center justify-between min-h-[198px] sm:min-h-[218px] ${isManage ? 'manage-wiggle ring-4 ring-amber-300/80' : ''}">
 
                         ${isManage ? `
                             <div class="absolute top-3 right-3 flex items-center gap-1.5 z-20" onclick="event.stopPropagation()">
@@ -3030,7 +3354,7 @@
                             ${grade.short}
                         </span>
 
-                        <div class="w-28 h-28 sm:w-32 sm:h-32 my-1 ${isManage ? '' : 'anim-idle'}">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 my-1 ${isManage ? '' : 'anim-idle'}">
                             ${renderMonsterSVG(p.activeMonster, 'happy', p.activeAccessory)}
                         </div>
 
@@ -3051,7 +3375,7 @@
             if (profiles.length < ProfileStore.MAX_PROFILES) {
                 html += `
                     <button onclick="openProfileModal()"
-                        class="profile-card-3d cursor-pointer rounded-3xl bg-white/88 backdrop-blur-md border-4 border-dashed border-white hover:border-emerald-400 border-b-8 border-b-slate-300/80 shadow-xl p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[248px] group">
+                        class="profile-card-3d cursor-pointer rounded-3xl bg-white/88 backdrop-blur-md border-4 border-dashed border-white hover:border-emerald-400 border-b-8 border-b-slate-300/80 shadow-xl p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-2.5 min-h-[198px] sm:min-h-[218px] group">
                         <div class="w-20 h-20 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-500 border-4 border-white border-b-emerald-700 shadow-lg flex items-center justify-center text-white font-display font-bold text-5xl group-hover:scale-110 transition-transform">
                             +
                         </div>
@@ -3319,7 +3643,7 @@
                 const active = g.id === state.gradeId;
                 return `
                     <button onclick="selectGrade('${g.id}')" data-grade="${g.id}"
-                        class="btn-juicy shrink-0 min-h-[52px] px-4 sm:px-5 py-2 text-sm sm:text-base whitespace-nowrap
+                        class="btn-juicy shrink-0 min-h-[44px] px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm whitespace-nowrap
                         ${active
                             ? `${g.medalColor} text-white ring-4 ring-amber-300`
                             : 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-sky-50'}">
@@ -3334,7 +3658,7 @@
         }
 
         function renderAdventureMap() {
-            const grade = CURRICULUM.find(g => g.id === state.gradeId) || CURRICULUM[1];
+            const grade = CURRICULUM.find(g => g.id === state.gradeId) || CURRICULUM.find(g => g.id === 'primaria1') || CURRICULUM[0];
             applyWorldAtmosphere(grade);
 
             document.getElementById('world-badge-label').textContent = `🌍 ${grade.worldName}`;
@@ -3352,45 +3676,80 @@
             let heroIdx = grade.topics.findIndex(t => !(state.completedTopics[t.id] > 0));
             if (heroIdx === -1) heroIdx = grade.topics.length - 1;
 
-            // Coordenadas porcentuales limpias sobre la curva SVG (sin cortes ni solapamientos en cualquier tablet)
-            const coords = [
-                { left: '11%', top: '63%' },
-                { left: '30.5%', top: '31%' },
-                { left: '50%', top: '67%' },
-                { left: '69.5%', top: '31%' },
-                { left: '89%', top: '62%' }
-            ];
-
             const makeStars = (n) => [1, 2, 3].map(s => `
-                <svg class="w-5 h-5" viewBox="0 0 28 28">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 28 28">
                     <path d="M14 2 L17.6 9.4 L25.8 10.6 L19.9 16.4 L21.3 24.6 L14 20.7 L6.7 24.6 L8.1 16.4 L2.2 10.6 L10.4 9.4 Z"
                         fill="${s <= n ? '#FBBF24' : '#CBD5E1'}" stroke="${s <= n ? '#B45309' : '#94A3B8'}" stroke-width="2" stroke-linejoin="round"/>
                 </svg>`).join('');
 
-            // 1) Nodos Tablet / Desktop
-            document.getElementById('map-nodes-tablet').innerHTML = grade.topics.map((topic, i) => {
-                const stars = state.completedTopics[topic.id] || 0;
-                const isHero = i === heroIdx;
-                return `
-                    <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-[150px]" style="left:${coords[i].left}; top:${coords[i].top};">
-                        ${isHero ? `
-                            <div class="absolute -top-[74px] flex flex-col items-center anim-float pointer-events-none z-20">
-                                <span class="bg-amber-400 text-amber-950 font-display font-bold text-[10px] px-2 py-0.5 rounded-full border-2 border-white shadow-sm">¡Jugar!</span>
-                                <div class="w-12 h-12 -mt-0.5">${renderMonsterSVG(state.activeMonster, 'happy', state.activeAccessory)}</div>
-                            </div>` : ''}
+            const tabletStage = document.getElementById('map-tablet-stage');
+            const pathSvg = document.getElementById('map-tablet-path-svg');
+            const tabletNodes = document.getElementById('map-nodes-tablet');
+
+            if (grade.topics.length <= 5) {
+                tabletStage.className = 'hidden sm:block relative w-full h-[300px] tab:h-[clamp(270px,46dvh,380px)]';
+                pathSvg.classList.remove('hidden');
+                tabletNodes.className = 'absolute inset-0';
+
+                // Coordenadas porcentuales equilibradas para evitar cortes arriba o abajo en tablets
+                const coords = [
+                    { left: '11%', top: '57%' },
+                    { left: '30.5%', top: '30%' },
+                    { left: '50%', top: '59%' },
+                    { left: '69.5%', top: '30%' },
+                    { left: '89%', top: '56%' }
+                ];
+
+                tabletNodes.innerHTML = grade.topics.map((topic, i) => {
+                    const stars = state.completedTopics[topic.id] || 0;
+                    const isHero = i === heroIdx;
+                    return `
+                        <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center w-[142px]" style="left:${coords[i].left}; top:${coords[i].top};">
+                            ${isHero ? `
+                                <div class="absolute -top-[62px] flex flex-col items-center anim-float pointer-events-none z-20">
+                                    <span class="bg-amber-400 text-amber-950 font-display font-bold text-[10px] px-2 py-0.5 rounded-full border-2 border-white shadow-sm">¡Jugar!</span>
+                                    <div class="w-10 h-10 -mt-0.5">${renderMonsterSVG(state.activeMonster, 'happy', state.activeAccessory)}</div>
+                                </div>` : ''}
+                            <button onclick="startMission('${topic.id}')"
+                                class="map-node-btn relative w-[72px] h-[72px] tab:w-[82px] tab:h-[82px] rounded-full bg-gradient-to-b ${topic.color} border-4 border-white border-b-8 shadow-xl flex items-center justify-center">
+                                <span class="absolute -top-2 -left-1.5 bg-white text-slate-800 font-display font-bold text-xs w-6 h-6 tab:w-7 tab:h-7 rounded-full flex items-center justify-center shadow-md border-2 border-slate-200">${i + 1}</span>
+                                ${getTopicIconSVG(topic.icon)}
+                            </button>
+                            <div class="flex items-center gap-0.5 -mt-2 z-10 bg-white/95 px-2 py-0.5 rounded-full shadow-md border border-slate-200">
+                                ${makeStars(stars)}
+                            </div>
+                            <div class="mt-1 bg-white/95 border-2 border-slate-200 rounded-xl px-2 py-0.5 shadow-xs text-center">
+                                <p class="font-display font-bold text-[11px] tab:text-xs text-slate-800 leading-tight">${topic.title}</p>
+                            </div>
+                        </div>`;
+                }).join('');
+            } else {
+                // Diseño en cuadrícula adaptable para mundos ampliados (p.ej. Infantil 5 años con 8 juegos)
+                tabletStage.className = 'hidden sm:block relative w-full p-4 sm:p-5';
+                pathSvg.classList.add('hidden');
+                tabletNodes.className = 'grid grid-cols-3 tab:grid-cols-4 gap-3 sm:gap-4';
+
+                tabletNodes.innerHTML = grade.topics.map((topic, i) => {
+                    const stars = state.completedTopics[topic.id] || 0;
+                    const isHero = i === heroIdx;
+                    return `
                         <button onclick="startMission('${topic.id}')"
-                            class="map-node-btn relative w-[78px] h-[78px] tab:w-[88px] tab:h-[88px] rounded-full bg-gradient-to-b ${topic.color} border-4 border-white border-b-8 shadow-xl flex items-center justify-center">
-                            <span class="absolute -top-2 -left-1.5 bg-white text-slate-800 font-display font-bold text-xs w-7 h-7 rounded-full flex items-center justify-center shadow-md border-2 border-slate-200">${i + 1}</span>
-                            ${getTopicIconSVG(topic.icon)}
-                        </button>
-                        <div class="flex items-center gap-0.5 -mt-2.5 z-10 bg-white/95 px-2 py-0.5 rounded-full shadow-md border border-slate-200">
-                            ${makeStars(stars)}
-                        </div>
-                        <div class="mt-1.5 bg-white/95 border-2 border-slate-200 rounded-xl px-2.5 py-1 shadow-xs text-center">
-                            <p class="font-display font-bold text-[11px] tab:text-xs text-slate-800 leading-tight">${topic.title}</p>
-                        </div>
-                    </div>`;
-            }).join('');
+                            class="map-node-btn relative bg-white/92 border-3 border-white border-b-6 border-b-slate-300/80 rounded-3xl p-3 shadow-md flex flex-col items-center text-center gap-1.5 hover:bg-white">
+                            ${isHero ? `
+                                <div class="absolute -top-3 right-2 bg-amber-400 text-amber-950 font-display font-bold text-[10px] px-2 py-0.5 rounded-full border-2 border-white shadow-sm flex items-center gap-1 anim-float">
+                                    <span>¡Jugar!</span>
+                                </div>` : ''}
+                            <div class="relative w-16 h-16 tab:w-[70px] tab:h-[70px] rounded-full bg-gradient-to-b ${topic.color} border-4 border-white border-b-6 shadow-md flex items-center justify-center">
+                                <span class="absolute -top-1.5 -left-1.5 bg-white text-slate-800 font-display font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center shadow-sm border border-slate-200">${i + 1}</span>
+                                ${getTopicIconSVG(topic.icon)}
+                            </div>
+                            <div class="flex items-center gap-0.5 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200">
+                                ${makeStars(stars)}
+                            </div>
+                            <p class="font-display font-bold text-xs tab:text-sm text-slate-800 leading-tight">${topic.title}</p>
+                        </button>`;
+                }).join('');
+            }
 
             // 2) Nodos Móvil (< 640px)
             document.getElementById('map-nodes-mobile').innerHTML = grade.topics.map((topic, i) => {
@@ -3494,14 +3853,20 @@
 
                 const badges = ['bg-sky-500 text-white', 'bg-purple-500 text-white', 'bg-orange-500 text-white', 'bg-emerald-500 text-white'];
                 const letters = ['A', 'B', 'C', 'D'];
-                optGrid.innerHTML = q.options.map((opt, idx) => `
-                    <button onclick="handleChoiceAnswer(${idx}, this)"
-                        class="opt-choice btn-juicy min-h-[54px] sm:min-h-[76px] bg-white border-2 border-slate-300 border-b-slate-400 hover:bg-sky-50 hover:border-sky-400 px-2.5 sm:px-4 py-2 sm:py-3 text-left flex items-center gap-2 sm:gap-3 text-slate-800">
-                        <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl ${badges[idx]} font-display font-bold text-sm sm:text-lg flex items-center justify-center shrink-0">
-                            ${letters[idx]}
-                        </span>
-                        <span class="font-display font-bold text-base sm:text-2xl leading-tight break-words">${opt}</span>
-                    </button>`).join('');
+                optGrid.innerHTML = q.options.map((opt, idx) => {
+                    const optVis = q.optionVisuals && q.optionVisuals[idx] ? q.optionVisuals[idx] : '';
+                    return `
+                        <button onclick="handleChoiceAnswer(${idx}, this)"
+                            class="opt-choice btn-juicy min-h-[54px] sm:min-h-[76px] bg-white border-2 border-slate-300 border-b-slate-400 hover:bg-sky-50 hover:border-sky-400 px-2.5 sm:px-4 py-2 sm:py-3 text-left flex items-center gap-2 sm:gap-3 text-slate-800">
+                            <span class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl ${badges[idx]} font-display font-bold text-sm sm:text-lg flex items-center justify-center shrink-0">
+                                ${letters[idx]}
+                            </span>
+                            <div class="flex items-center gap-2 min-w-0 flex-1 ${optVis ? 'justify-center sm:justify-start' : ''}">
+                                ${optVis}
+                                <span class="font-display font-bold ${optVis ? 'text-sm sm:text-lg' : 'text-base sm:text-2xl'} leading-tight break-words">${opt}</span>
+                            </div>
+                        </button>`;
+                }).join('');
             }
         }
 
@@ -3798,7 +4163,7 @@
 
         function onWorksheetGradeChange() {
             const gradeId = document.getElementById('ws-grade-select').value;
-            const grade = CURRICULUM.find(g => g.id === gradeId) || CURRICULUM[1];
+            const grade = CURRICULUM.find(g => g.id === gradeId) || CURRICULUM.find(g => g.id === 'primaria1') || CURRICULUM[0];
             const topicSel = document.getElementById('ws-topic-select');
             topicSel.innerHTML = grade.topics.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
             renderWorksheetPaper();
